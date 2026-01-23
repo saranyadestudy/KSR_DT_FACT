@@ -1,0 +1,9 @@
+{
+	"name": "foradlf",
+	"location": "eastus",
+	"identity": {
+		"type": "SystemAssigned",
+		"principalId": "2c7cc6bb-65ab-46a6-aef8-0671f8f2a85d",
+		"tenantId": "0872a35f-6d2a-4bcd-9c3a-06097da0dc19"
+	}
+}

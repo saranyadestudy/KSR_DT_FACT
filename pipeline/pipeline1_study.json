@@ -1,0 +1,23 @@
+{
+	"name": "pipeline1_study",
+	"properties": {
+		"activities": [
+			{
+				"name": "Fail_more",
+				"type": "Fail",
+				"dependsOn": [],
+				"userProperties": [],
+				"typeProperties": {
+					"message": "fail_mssg",
+					"errorCode": "001"
+				}
+			}
+		],
+		"folder": {
+			"name": "ksr_study"
+		},
+		"annotations": [],
+		"lastPublishTime": "2026-01-22T17:25:03Z"
+	},
+	"type": "Microsoft.DataFactory/factories/pipelines"
+}
