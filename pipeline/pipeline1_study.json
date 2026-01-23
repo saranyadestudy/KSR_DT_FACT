@@ -3,16 +3,132 @@
 	"properties": {
 		"activities": [
 			{
-				"name": "Fail_more",
-				"type": "Fail",
+				"name": "a",
+				"type": "SetVariable",
 				"dependsOn": [],
+				"policy": {
+					"secureOutput": false,
+					"secureInput": false
+				},
 				"userProperties": [],
 				"typeProperties": {
-					"message": "fail_mssg",
-					"errorCode": "001"
+					"variableName": "a",
+					"value": 2
+				}
+			},
+			{
+				"name": "a2",
+				"type": "SetVariable",
+				"dependsOn": [
+					{
+						"activity": "a",
+						"dependencyConditions": [
+							"Succeeded"
+						]
+					}
+				],
+				"policy": {
+					"secureOutput": false,
+					"secureInput": false
+				},
+				"userProperties": [],
+				"typeProperties": {
+					"variableName": "a2",
+					"value": {
+						"value": "@mul(variables('a'),variables('a'))",
+						"type": "Expression"
+					}
+				}
+			},
+			{
+				"name": "b",
+				"type": "SetVariable",
+				"dependsOn": [],
+				"policy": {
+					"secureOutput": false,
+					"secureInput": false
+				},
+				"userProperties": [],
+				"typeProperties": {
+					"variableName": "b",
+					"value": 2
+				}
+			},
+			{
+				"name": "b2",
+				"type": "SetVariable",
+				"dependsOn": [
+					{
+						"activity": "b",
+						"dependencyConditions": [
+							"Succeeded"
+						]
+					}
+				],
+				"policy": {
+					"secureOutput": false,
+					"secureInput": false
+				},
+				"userProperties": [],
+				"typeProperties": {
+					"variableName": "b2",
+					"value": {
+						"value": "@mul(variables('b'),variables('b'))",
+						"type": "Expression"
+					}
+				}
+			},
+			{
+				"name": "suma2b2",
+				"type": "SetVariable",
+				"dependsOn": [
+					{
+						"activity": "a2",
+						"dependencyConditions": [
+							"Succeeded"
+						]
+					},
+					{
+						"activity": "b2",
+						"dependencyConditions": [
+							"Succeeded"
+						]
+					}
+				],
+				"policy": {
+					"secureOutput": false,
+					"secureInput": false
+				},
+				"userProperties": [],
+				"typeProperties": {
+					"variableName": "suma&b",
+					"value": {
+						"value": "@add(variables('a2'),variables('b2'))",
+						"type": "Expression"
+					}
 				}
 			}
 		],
+		"variables": {
+			"a": {
+				"type": "Integer"
+			},
+			"a2": {
+				"type": "Integer"
+			},
+			"b": {
+				"type": "Integer"
+			},
+			"b2": {
+				"type": "Integer"
+			},
+			"sum": {
+				"type": "String"
+			},
+			"suma&b": {
+				"type": "Integer"
+			}
+		},
 		"folder": {
 			"name": "ksr_study"
 		},
