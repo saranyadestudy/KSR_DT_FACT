@@ -79,7 +79,7 @@
 				}
 			},
 			{
-				"name": "suma2b2",
+				"name": "sumofsqr",
 				"type": "SetVariable",
 				"dependsOn": [
 					{
@@ -101,7 +101,7 @@
 				},
 				"userProperties": [],
 				"typeProperties": {
-					"variableName": "suma&b",
+					"variableName": "sumf",
 					"value": {
 						"value": "@add(variables('a2'),variables('b2'))",
 						"type": "Expression"
@@ -126,6 +126,9 @@
 				"type": "String"
 			},
 			"suma&b": {
+				"type": "Integer"
+			},
+			"sumf": {
 				"type": "Integer"
 			}
 		},
